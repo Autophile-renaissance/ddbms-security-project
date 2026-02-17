@@ -1,0 +1,7 @@
+{
+  "name": "ddbms-security-project",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "central_catalog_db",
+  "workspaceFolder": "/workspaces/ddbms-security-project",
+  "postStartCommand": "docker compose up -d"
+}

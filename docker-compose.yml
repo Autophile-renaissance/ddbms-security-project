@@ -1,0 +1,87 @@
+version: "3.9"
+
+services:
+  # -------------------------
+  # SITE A – EMP + ASG (P1, P2)
+  # -------------------------
+  site_a:
+    image: postgres:15
+    container_name: site_a_db
+    environment:
+      POSTGRES_DB: site_a_emp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - site_a_data:/var/lib/postgresql/data
+
+  # -------------------------
+  # SITE B – EMP + ASG (P3, P4)
+  # -------------------------
+  site_b:
+    image: postgres:15
+    container_name: site_b_db
+    environment:
+      POSTGRES_DB: site_b_asg
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5434:5432"
+    volumes:
+      - site_b_data:/var/lib/postgresql/data
+
+  # -------------------------
+  # SITE C – PROJ (Centralized)
+  # -------------------------
+  site_c:
+    image: postgres:15
+    container_name: site_c_proj_db
+    environment:
+      POSTGRES_DB: site_c_proj
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5435:5432"
+    volumes:
+      - site_c_data:/var/lib/postgresql/data
+
+  # -------------------------
+  # SITE D – PAY (Centralized)
+  # -------------------------
+  site_d:
+    image: postgres:15
+    container_name: site_d_pay_db
+    environment:
+      POSTGRES_DB: site_d_pay
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5436:5432"
+    volumes:
+      - site_d_data:/var/lib/postgresql/data
+
+  # -------------------------
+  # CENTRAL CATALOG (Global Schema / Views / FDW)
+  # -------------------------
+  central_catalog:
+    image: postgres:15
+    container_name: central_catalog_db
+    environment:
+      POSTGRES_DB: catalog
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5437:5432"
+    volumes:
+      - central_catalog_data:/var/lib/postgresql/data
+
+# -------------------------
+# VOLUMES (Persistent Data)
+# -------------------------
+volumes:
+  site_a_data:
+  site_b_data:
+  site_c_data:
+  site_d_data:
+  central_catalog_data:

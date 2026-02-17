@@ -1,0 +1,17 @@
+    1  docker exec -it site_a_db psql -U postgres -d site_a_emp
+    2  docker exec -it site_b_db psql -U postgres -d site_b_asg
+    3  docker exec -it site_c_proj_db psql -U postgres -d site_c_proj
+    4  docker exec -it site_d_pay_db psql -U postgres -d site_d_pay
+    5  docker exec -it central_catalog_db psql -U postgres -d catalog
+    6  cd /workspaces/$(basename "$PWD" 2>/dev/null) 2>/dev/null || cd /workspaces/* 2>/dev/null || pwd
+    7  # Try bash history
+    8  history > terminal-history.txt 2>/dev/null || true
+1	 docker exec -it site_a_db psql -U postgres -d site_a_emp
+2	 docker exec -it site_b_db psql -U postgres -d site_b_asg
+3	 docker exec -it site_c_proj_db psql -U postgres -d site_c_proj
+4	 docker exec -it site_d_pay_db psql -U postgres -d site_d_pay
+5	 docker exec -it central_catalog_db psql -U postgres -d catalog
+6	 cd /workspaces/$(basename "$PWD" 2>/dev/null) 2>/dev/null || cd /workspaces/* 2>/dev/null || pwd
+7	 # Try bash history
+8	 history > terminal-history.txt 2>/dev/null || true
+9	 # Try zsh history if the above didn't work / is empty
